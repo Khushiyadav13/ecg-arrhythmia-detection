@@ -1,0 +1,9 @@
+shape only, seed 0: F1 N=0.746 S=0.233 V=0.373
+shape only, seed 1: F1 N=0.779 S=0.190 V=0.355
+shape only, seed 2: F1 N=0.834 S=0.232 V=0.478
+shape only: mean 0.469, range 0.441 to 0.515
+
+shape + timing, seed 0: F1 N=0.777 S=0.183 V=0.449
+shape + timing, seed 1: F1 N=0.791 S=0.195 V=0.397
+shape + timing, seed 2: F1 N=0.772 S=0.197 V=0.412
+shape + timing: mean 0.464, range 0.461 to 0.470

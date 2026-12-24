@@ -9,18 +9,34 @@ ECG samples -> causal biquad filters -> R-peak detector -> 180-sample beat -> 1D
 
 ## Status
 - [x] Data download, filtering, beat segmentation, inter-patient split, tests
-- [ ] 1D-CNN training and per-class report
+- [x] 1D-CNN training and per-class report
 - [ ] ONNX export and static INT8 quantization
 - [ ] C++ filters, checked against Python output
 - [ ] C++ Pan-Tompkins R-peak detector
 - [ ] Two-thread real-time engine
 - [ ] Latency benchmarks and live dashboard
 
+## Results (test patients, one training run)
+| Class | Precision | Recall | F1 |
+|---|---|---|---|
+| N | 0.942 | 0.936 | 0.939 |
+| S | 0.059 | 0.046 | 0.051 |
+| V | 0.948 | 0.775 | 0.853 |
+| F | 0.002 | 0.010 | 0.004 |
+
+Accuracy 0.886, macro F1 (N,S,V,F) 0.462. The model detects V beats reasonably well and largely misses S and F.
+
+## Experiment: beat timing (RR intervals)
+Tried after seeing the first test results. One test run gave macro F1 0.443. Over 3 seeds on validation patients,
+mean F1 (N,S,V) was 0.469 without timing and 0.464 with it, with overlapping ranges, so the simpler model is kept.
+Reproduce with `python python/compare.py`; output is in `results/timing_experiment.txt`.
+
 ## Run
 ```bash
 pip install -r requirements.txt
 pytest
 python python/prepare_data.py
+python python/train.py
 ```
 
 ## Known limitations
