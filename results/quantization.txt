@@ -1,0 +1,3 @@
+model  accuracy  macro_F1     size  median time per beat
+FP32      0.886     0.462   98.9 KB  0.076 ms
+INT8      0.882     0.460   41.8 KB  0.069 ms

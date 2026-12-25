@@ -10,7 +10,7 @@ ECG samples -> causal biquad filters -> R-peak detector -> 180-sample beat -> 1D
 ## Status
 - [x] Data download, filtering, beat segmentation, inter-patient split, tests
 - [x] 1D-CNN training and per-class report
-- [ ] ONNX export and static INT8 quantization
+- [x] ONNX export and static INT8 quantization
 - [ ] C++ filters, checked against Python output
 - [ ] C++ Pan-Tompkins R-peak detector
 - [ ] Two-thread real-time engine
@@ -30,6 +30,12 @@ Accuracy 0.886, macro F1 (N,S,V,F) 0.462. The model detects V beats reasonably w
 Tried after seeing the first test results. One test run gave macro F1 0.443. Over 3 seeds on validation patients,
 mean F1 (N,S,V) was 0.469 without timing and 0.464 with it, with overlapping ranges, so the simpler model is kept.
 Reproduce with `python python/compare.py`; output is in `results/timing_experiment.txt`.
+
+## Quantization (ONNX Runtime, Python, 1 thread)
+| Model | Accuracy | Macro F1 | Size |
+|---|---|---|---|
+| FP32 | 0.886 | 0.462 | 98.9 KB |
+| INT8 | 0.882 | 0.460 | 41.8 KB |
 
 ## Run
 ```bash
