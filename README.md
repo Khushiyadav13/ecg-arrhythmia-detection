@@ -11,7 +11,7 @@ ECG samples -> causal biquad filters -> R-peak detector -> 180-sample beat -> 1D
 - [x] Data download, filtering, beat segmentation, inter-patient split, tests
 - [x] 1D-CNN training and per-class report
 - [x] ONNX export and static INT8 quantization
-- [ ] C++ filters, checked against Python output
+- [x] C++ filters, checked against Python output (650,000 samples, difference 0)
 - [ ] C++ Pan-Tompkins R-peak detector
 - [ ] Two-thread real-time engine
 - [ ] Latency benchmarks and live dashboard
