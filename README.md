@@ -12,7 +12,7 @@ ECG samples -> causal biquad filters -> R-peak detector -> 180-sample beat -> 1D
 - [x] 1D-CNN training and per-class report
 - [x] ONNX export and static INT8 quantization
 - [x] C++ filters, checked against Python output (650,000 samples, difference 0)
-- [ ] C++ Pan-Tompkins R-peak detector
+- [x] C++ inference with ONNX Runtime (49,698/49,698 predictions match Python)
 - [ ] Two-thread real-time engine
 - [ ] Latency benchmarks and live dashboard
 
@@ -36,6 +36,13 @@ Reproduce with `python python/compare.py`; output is in `results/timing_experime
 |---|---|---|---|
 | FP32 | 0.886 | 0.462 | 98.9 KB |
 | INT8 | 0.882 | 0.460 | 41.8 KB |
+
+## C++ build (Windows, MSYS2 UCRT64)
+Uses the `onnxruntime.dll` from the Python venv, because the MSYS2 one failed on an Abseil version mismatch.
+
+    cmake -S cpp -B cpp/build -G Ninja -DORT_DLL="$(cygpath -m "$PWD")/venv/Lib/site-packages/onnxruntime/capi/onnxruntime.dll"
+    cmake --build cpp/build
+    ./cpp/build/check_model.exe
 
 ## Run
 ```bash

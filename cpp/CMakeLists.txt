@@ -8,3 +8,18 @@ if(NOT CMAKE_BUILD_TYPE)
 endif()
 
 add_executable(check_filter check_filter.cpp)
+
+find_path(ORT_INCLUDE onnxruntime_cxx_api.h
+          PATH_SUFFIXES onnxruntime onnxruntime/core/session REQUIRED)
+find_library(ORT_LIB onnxruntime REQUIRED)
+
+add_executable(check_model check_model.cpp)
+target_include_directories(check_model PRIVATE ${ORT_INCLUDE})
+target_link_libraries(check_model PRIVATE ${ORT_LIB})
+
+# Windows ships its own older onnxruntime.dll, so keep the right one next to the program
+if(WIN32)
+  find_file(ORT_DLL onnxruntime.dll REQUIRED)
+  add_custom_command(TARGET check_model POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different ${ORT_DLL} $<TARGET_FILE_DIR:check_model>)
+endif()
