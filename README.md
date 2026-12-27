@@ -46,6 +46,14 @@ Reproduce with `python python/compare.py`; output is in `results/timing_experime
 | FP32 | 0.886 | 0.462 | 98.9 KB |
 | INT8 | 0.882 | 0.460 | 41.8 KB |
 
+## Speed (my laptop, 1 CPU thread, median per beat: normalisation + inference)
+| Model | Python | C++ |
+|---|---|---|
+| FP32 | 0.114 ms | 0.063 ms |
+| INT8 | 0.107 ms | 0.053 ms |
+
+Filtering: 6.5 ns per sample in C++ (one sample at a time) and 12.9 ns in Python (SciPy, whole signal at once).
+
 ## C++ build (Windows, MSYS2 UCRT64)
 Uses the `onnxruntime.dll` from the Python venv, because the MSYS2 one failed on an Abseil version mismatch.
 

@@ -1,0 +1,3 @@
+C++ fp32: median 0.0632 ms, 95th percentile 0.1006 ms per beat
+C++ int8: median 0.0529 ms, 95th percentile 0.0899 ms per beat
+C++ filter (one sample at a time): 6.5 ns per sample
