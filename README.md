@@ -17,6 +17,9 @@ ECG samples -> causal biquad filters -> R-peak detector -> 180-sample beat -> 1D
 - [ ] Two-thread real-time engine
 - [ ] Latency benchmarks and live dashboard
 
+![Replay of the C++ pipeline's output](results/demo.gif)
+
+
 ## Results (test patients, one training run)
 | Class | Precision | Recall | F1 |
 |---|---|---|---|
