@@ -23,3 +23,5 @@ if(WIN32)
   add_custom_command(TARGET check_model POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_if_different ${ORT_DLL} $<TARGET_FILE_DIR:check_model>)
 endif()
+
+add_executable(check_detector check_detector.cpp)

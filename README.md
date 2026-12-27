@@ -13,6 +13,7 @@ ECG samples -> causal biquad filters -> R-peak detector -> 180-sample beat -> 1D
 - [x] ONNX export and static INT8 quantization
 - [x] C++ filters, checked against Python output (650,000 samples, difference 0)
 - [x] C++ inference with ONNX Runtime (49,698/49,698 predictions match Python)
+- [x] C++ streaming R-peak detector (simplified Pan-Tompkins): sensitivity 99.22%, precision 99.17% on 100,733 beats from 44 records, 150 ms tolerance
 - [ ] Two-thread real-time engine
 - [ ] Latency benchmarks and live dashboard
 
