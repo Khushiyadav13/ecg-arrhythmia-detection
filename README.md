@@ -27,6 +27,14 @@ ECG samples -> causal biquad filters -> R-peak detector -> 180-sample beat -> 1D
 
 Accuracy 0.886, macro F1 (N,S,V,F) 0.462. The model detects V beats reasonably well and largely misses S and F.
 
+## End-to-end results (C++ live pipeline, 22 test recordings)
+| Accuracy | Macro F1 | N F1 | V F1 | S F1 | F F1 |
+|---|---|---|---|---|---|
+| 0.888 | 0.459 | 0.942 | 0.822 | 0.070 | 0.004 |
+
+Compute time is about 0.06 ms per beat (full-speed run). Median delay after the R-peak is 336 ms.
+369 of 49,698 beats were not detected. S and F beats are largely missed by the model.
+
 ## Experiment: beat timing (RR intervals)
 Tried after seeing the first test results. One test run gave macro F1 0.443. Over 3 seeds on validation patients,
 mean F1 (N,S,V) was 0.469 without timing and 0.464 with it, with overlapping ranges, so the simpler model is kept.

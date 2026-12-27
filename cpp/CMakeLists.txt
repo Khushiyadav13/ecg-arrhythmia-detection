@@ -25,3 +25,8 @@ if(WIN32)
 endif()
 
 add_executable(check_detector check_detector.cpp)
+
+find_package(Threads REQUIRED)
+add_executable(ecg_live ecg_live.cpp)
+target_include_directories(ecg_live PRIVATE ${ORT_INCLUDE})
+target_link_libraries(ecg_live PRIVATE ${ORT_LIB} Threads::Threads)
